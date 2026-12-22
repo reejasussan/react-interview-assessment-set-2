@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes } from 'react-router-dom';
+import EmployeeDirectory from './features/employees/EmployeeDirectory.jsx';
 
 const features = [
   {
@@ -96,13 +97,16 @@ export default function App() {
       <main className="app-main">
         <Routes>
           <Route path="/" element={<HomePage />} />
-          {features.map((feature) => (
-            <Route
-              key={feature.id}
-              path={feature.path}
-              element={<FeaturePlaceholder feature={feature} />}
-            />
-          ))}
+          <Route path="/employees" element={<EmployeeDirectory />} />
+          {features
+            .filter((feature) => feature.path !== '/employees')
+            .map((feature) => (
+              <Route
+                key={feature.id}
+                path={feature.path}
+                element={<FeaturePlaceholder feature={feature} />}
+              />
+            ))}
         </Routes>
       </main>
     </div>
